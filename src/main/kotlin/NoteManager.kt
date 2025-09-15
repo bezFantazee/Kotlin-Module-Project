@@ -19,10 +19,11 @@ class NoteManager(
         }
     }
 
+    //чтобы закончить ввод необходимо ввсети \end
     private fun createNote(){
         print("Введите название заметки: ")
         val noteName = screenNavigator.getStringUserInput()
-        println("Введите текст заметки: ")
+        println("Введите текст заметки(для окончания введите \\end):")
         val noteText = screenNavigator.getMultiLineUserInput()
         val note = Note(noteName, noteText)
         notes.add(note)

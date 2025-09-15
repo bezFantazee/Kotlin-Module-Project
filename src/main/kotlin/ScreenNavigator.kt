@@ -49,14 +49,17 @@ class ScreenNavigator {
         }
     }
 
-    //многострочный ввод для текста заметок
+    //многострочный ввод для текста заметок(чтобы закончить ввод необходимо ввести \end)
     fun getMultiLineUserInput(): String{
         val stringBuilder = StringBuilder()
         while(true){
             val input = scanner.nextLine()
-            if(input == "\\end") {
-                if (stringBuilder.isEmpty())
+            if(input.endsWith("\\end")) {
+                stringBuilder.appendLine(input.removeSuffix("\\end").trim())
+                if (stringBuilder.isEmpty() || stringBuilder.toString().trim().isEmpty()) {
                     println("Заметка не может быть пустой")
+                    stringBuilder.clear()
+                }
                 else
                     break
             }
